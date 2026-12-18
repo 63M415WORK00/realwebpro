@@ -1,0 +1,32 @@
+<%- include("head") %>
+<body>
+    <div class="container mt-4">
+        <h1> User Lists </h1>
+        <div class="table-responsive">
+            <table class="table table-striped tabele-hover table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>Username</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- ใช้ ejs loop แสดงข้อมูล -->
+                    <% data.forEach((item)=>{ %>
+                        <tr>
+                            <td><%=item.id%></td>
+                            <td><%=item.first_name%></td>
+                            <td><%=item.last_name%></td>
+                            <td><%=item.email%></td>
+                            <td><a href="/detail?id=<%=item.id%>"><button class="btn btn-info"> Details </button></a></td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<%- include("head") %>
+<body>
+    <div class="container mt-4 d-flex justify-content-center align-items-center">
+        <% data.forEach((item)=>{ %>
+            <div class="w-50 shadow-lg rounded-lg p-4 ">
+                <h1> User <%=item.id%> Detail </h1>
+                <div class="d-flex flex-column align-items-start p-3">
+                    <p>ID : <%=item.id%></p>
+                    <p>FirstName : <%=item.first_name%></p>
+                    <p>LastName : <%=item.last_name%></p>
+                    <p>Username : <%=item.username%> </p>
+                    <p>Email : <%=item.email%></p>
+                </div>
+                <a href="/"><button class="btn btn-info w-100"> Back to User Lists</button></a>
+            </div>
+        <% }); %>
+    </div>
+</body>
+</html>
