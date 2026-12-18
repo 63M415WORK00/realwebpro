@@ -1,0 +1,56 @@
+const express = require("express");
+const path = require("path");
+const port = 3000;
+const sqlite3 = require('sqlite3').verbose();
+
+// Creating the Express server
+const app = express();
+
+// Connect to SQLite database
+let db = new sqlite3.Database('questions.db', (err) => {    
+  if (err) {
+      return console.error(err.message);
+  }
+  console.log('Connected to the SQlite database.');
+});
+
+
+// static resourse & templating engine
+app.use(express.static('public'));
+// Set EJS as templating engine
+app.set('view engine', 'ejs');
+
+
+// routing path
+
+// middlewrare learning
+function logger(req, res,next) {
+  console.log('hehe')
+  next()
+}
+app.use(logger)
+// Question Page
+app.get('/hee', (req, res, next) => {
+  console.log(req.query.hhee)
+  res.send('hee')
+})
+
+
+// question page
+app.get('/question', function (req, res) {
+    const query = 'SELECT * FROM questions;';
+    // ต้องการให้มีการคืนค่ากลับใช้ all
+    db.all(query, (err, rows) => {
+      if (err) {
+        console.log(err.message);
+      }
+      // console.log(rows);
+      res.render('question', { data : rows });
+    });
+});
+
+
+// Starting the server
+app.listen(port, () => {
+   console.log("Server started.");
+ });
