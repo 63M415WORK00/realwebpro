@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ตารางรายรับ-รายจ่าย</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            padding: 0;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .balance {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        form {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        input, select, button {
+            padding: 10px;
+            font-size: 1em;
+        }
+
+        table {
+            width: 80%;
+            margin: 20px auto;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 6px;
+            width: 5px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #43bda3;
+            color: white;
+        }
+
+        button {
+            background-color: rgb(72, 178, 72);
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            color: white;
+        }
+       
+    </style>
+</head>
+
+<body>
+    <h1>ตารางรายรับ-รายจ่าย</h1>
+    <p>ยอดคงเหลือ</p>
+    <div class="balance">
+        <span id="balance">0</span>
+    </div>
+
+    <form id="transaction-form">
+        <input type="text" id="item-name" placeholder="รายการ" required>
+        <input type="number" id="amount" placeholder="จำนวน" required>
+        <select id="type" required>
+            <option value="income">รายรับ</option>
+            <option value="expense">รายจ่าย</option>
+        </select>
+        <input type="date" id="date" required>
+        <button type="button" onclick="addTransaction()">เพิ่มรายการ</button>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>วันที่</th>
+                <th>รายการ</th>
+                <th>รายรับ</th>
+                <th>รายจ่าย</th>
+            </tr>
+        </thead>
+        <tbody id="transaction-table">
+        </tbody>
+    </table>
+
+    <script>
+        let balance = 0;
+
+        function addTransaction() {
+            const name = document.getElementById('item-name').value;
+            const amount = Number(document.getElementById('amount').value);
+            const type = document.getElementById('type').value;
+            const date = document.getElementById('date').value;
+
+            if (!name || isNaN(amount) || !date) {
+                alert('กรุณากรอกข้อมูลให้ครบถ้วน');
+                return;
+            }
+
+            const table = document.getElementById('transaction-table');
+            const row = document.createElement('tr');
+
+            const income = type === 'income' ? amount : 0;
+            const expense = type === 'expense' ? amount : 0;
+
+            row.innerHTML = `
+                <td>${date}</td>
+                <td>${name}</td>
+                <td class="income">${income > 0 ? income.toFixed(2) : '0'}</td>
+                <td class="expense">${expense > 0 ? expense.toFixed(2) : '0'}</td>
+            `;
+            table.appendChild(row);
+
+            // อัปเดตยอดคงเหลือ
+            balance += type === 'income' ? amount : -amount;
+            document.getElementById('balance').textContent = balance.toFixed(2);
+
+            // ล้างฟอร์ม
+            document.getElementById('transaction-form').reset();
+        }
+    </script>
+</body>
+
+</html>

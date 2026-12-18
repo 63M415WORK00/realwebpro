@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab06-02</title>
+<style>
+    * {
+        box-sizing: border-box;
+        padding: 0;
+        margin: 0;
+    }
+
+    body {
+        font-family: 'Arial', sans-serif;
+        background-color: #2c2c2c;
+        color: #e0e0e0;
+        padding: 0px 120px;
+    }
+
+    .container {
+        margin-top: 30px;
+        text-align: center;
+    }
+
+    .container h1 {
+        color: #f5f5f5;
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+    }
+
+    .grid-container {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+    }
+
+    .cat {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background-color: #404040;
+        border-radius: 10px;
+        padding: 15px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .cat:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.6);
+    }
+
+    img {
+        width: 200px;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 8px;
+        border: 3px solid #606060;
+    }
+
+    .cat h2 {
+        color: #dcdcdc;
+        margin-top: 10px;
+        font-size: 1.2rem;
+    }
+
+    @media screen and (max-width: 980px) {
+        .grid-container {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media screen and (max-width: 650px) {
+        body {
+            padding: 0px 20px;
+        }
+        .grid-container {
+            grid-template-columns: repeat(1, 1fr);
+        }
+    }
+</style>
+</head>
+<body>
+    <div class="container">
+        <h1>My Cats Image Gallery</h1>
+        <div class="grid-container">
+            <div class="cat">
+                <img src="./img/cat1.jpg" alt="">
+                <h2>Oliver</h2>
+            </div>
+            <div class="cat">
+                <img src="./img/cat2.jpg" alt="">
+                <h2>Milo</h2>
+            </div>
+            <div class="cat">
+                <img src="./img/cat3.jpg" alt="">
+                <h2>Leo</h2>
+            </div>
+            <div class="cat">
+                <img src="./img/cat4.jpg" alt="">
+                <h2>Charlie</h2>
+            </div>
+            <div class="cat">
+                <img src="./img/cat5.jpg" alt="">
+                <h2>Max</h2>
+            </div>
+            <div class="cat">
+                <img src="./img/cat6.jpg" alt="">
+                <h2>Oliver</h2>
+            </div>
+            <div class="cat">
+                <img src="./img/cat7.jpg" alt="">
+                <h2>Luna</h2>
+            </div>
+            <div class="cat">
+                <img src="./img/cat8.jpg" alt="">
+                <h2>Bella</h2>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,50 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+h1 {
+    margin-bottom: 10px;
+}
+
+.intro {
+    margin-bottom: 30px;
+}
+
+/* GRID 4 COLUMN */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.card img {
+    width: 300px;
+    height: 200px;
+    border-radius: 10px;
+}
+
+.card h3 {
+    margin: 10px 0;
+}
+
+@media screen and (max-width: 980px) {
+        .grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+@media screen and (max-width: 550px) {
+        .grid {
+            grid-template-columns: 1fr;
+        }
+    }

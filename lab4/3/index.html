@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            padding: 0;
+            text-align: center;
+        }
+
+        .result {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        form {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        input,
+        select,
+        button {
+            padding: 10px;
+            font-size: 1em;
+        }
+
+        table {
+            width: 80%;
+            margin: 20px auto;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #43bda3;
+            color: white;
+        }
+
+        button {
+            background-color: rgb(72, 178, 72);
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        <h1>ตารางรายรับ-รายจ่าย</h1>
+        <h2>ยอดคงเหลือ</h2>
+        <div class="result">
+            <div id="result">0</div>
+        </div>
+
+        <form id="transaction-form">
+            <input type="text" id="nameitem" placeholder="รายการ">
+            <input type="text" id="price" placeholder="จำนวน">
+            <select id="type">
+                <option value="in">รายรับ</option>
+                <option value="out">รายจ่าย</option>
+            </select>
+            <input id="date" type="date">
+            <button type="button" onclick="addTransaction()">เพิ่มรายการ</button>
+        </form>
+
+        <table id="table">
+            <tr id="tr">
+                <th>วันที่</th>
+                <th>รายการ</th>
+                <th>รายรับ</th>
+                <th>รายจ่าย</th>
+            </tr>
+        </table>
+    </div>
+
+    <script>
+        function addTransaction() {
+            let name = document.getElementById("nameitem").value;
+            let price = Number(document.getElementById("price").value);
+            let type = document.getElementById("type").value;
+            let date = document.getElementById("date").value;
+
+            if (!name || isNaN(price) || !date) {
+                alert('กรุณากรอกข้อมูลให้ครบถ้วน')
+                return;
+            }
+
+            let table = document.getElementById("table")
+            let tr = document.createElement("tr") //create tr
+
+            //create td
+            let tdDate = document.createElement("td")
+            let tdName = document.createElement("td")
+            let tdIn = document.createElement("td")
+            let tdOut = document.createElement("td")
+
+            tdDate.innerText = date;
+            tdName.innerText = name;
+
+            if (type === 'in') {
+                tdIn.innerText = price;
+                tdOut.innerText = '0';
+            } else {
+                tdIn.innerText = '0';
+                tdOut.innerText = price;
+            }
+
+            tr.appendChild(tdDate);
+            tr.appendChild(tdName);
+            tr.appendChild(tdIn);
+            tr.appendChild(tdOut);
+
+            table.appendChild(tr);
+
+            let resultEl = document.getElementById('result');
+            let balance = Number(resultEl.textContent);   // อ่านยอดเดิมจากหน้าเป็นตัวเลข
+            let amount = Number(price);                   // แปลง price เป็นตัวเลข
+
+            if (type === 'in') {
+                balance += amount;  // รายรับ
+            } else {
+                balance -= amount;  // รายจ่าย
+            }
+
+            resultEl.textContent = balance;               // อัปเดตกลับไปที่หน้า
+
+
+        }
+    </script>
+</body>
+
+</html>

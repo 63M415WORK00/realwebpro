@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab06-01</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            padding: 0;
+            margin: 0;
+        }
+
+        body {
+            padding: 20px 60px;
+            font-family: 'Arial', sans-serif;
+            background-color: #ffffff;
+            color: #4b2e2e;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #000000;
+            font-weight: bold;
+        }
+
+        p {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #433f3f;
+        }
+
+        .language-container {
+            display: flex;
+            gap: 20px;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .language-container>div {
+            flex: 1;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .language-container>div:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ต่ำกว่า 400 เหลือ column เดียว */
+        @media screen and (max-width: 700px) {
+            .language-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        <div class="programming-container">
+            <h1>Top 10 Programming Language for 2025</h1>
+            <p>The programming landscape is evolving rapidly, with certain languages dominating due to their
+                versatility, demand, and alignment with emerging technologies. Below are the top 10 programming
+                languages projected to lead in 2025, based on popularity, job demand, and future trends.</p>
+        </div>
+        <div class="language-container">
+            <div class="py-container">
+                <h1>Python</h1>
+                <p>
+                    Python is an interpreted high-level programming language for general-purpose programming. Python has
+                    a design philosophy that emphasizes code readability, notably using significant white space.
+                </p>
+                <a href="#" class="read-more-btn">
+                    Read more <span>→</span>
+                </a>
+            </div>
+            <div class="py-container">
+                <h1>JavaScript</h1>
+                <p>
+                    JavaScript is essential for web development, powering both front-end (via frameworks like React) and
+                    back-end (via Node.js).
+                </p>
+                <a href="#" class="read-more-btn">
+                    Read more <span>→</span>
+                </a>
+            </div>
+            <div class="java-container">
+                <h1>Java</h1>
+                <p>Java Java remains a staple for enterprise applications, Android development, and large-scale systems.
+                    Its platform independence and robust frameworks like Spring make it a favorite among enterprises.
+                </p>
+                <a href="#" class="read-more-btn">
+                    Read more <span>→</span>
+                </a>
+            </div>
+            <div class="c-container">
+                <h1>C++</h1>
+                <p>C++ excels in performance-critical applications like game development, real-time simulations, and
+                    system programming.</p>
+                <a href="#" class="read-more-btn">
+                    Read more <span>→</span>
+                </a>
+            </div>
+
+
+        </div>
+    </div>
+</body>
+
+</html>
