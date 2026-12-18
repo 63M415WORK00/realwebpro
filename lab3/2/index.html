@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    * {
+        font-family: 'Poppins', sans-serif;
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin-top: 20px;
+        width: 75%;
+        padding: 50px;
+
+        #numContainer {
+            width: 750px;
+            margin-top: 20px;
+            text-align: center;
+            letter-spacing: 60px;
+            font-size: 105px;
+        }
+
+        button {
+            background-color: lightgray;
+            width: 50%;
+            padding: 20px 10px;
+            border-radius: 16px;
+            margin-top: 40px;
+            border: none;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            font-size: 24px;
+            cursor: pointer;
+        }
+    }
+
+    .allNum {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 20px;
+        width: 750px;
+
+        img {
+            width: 100px;
+            height: 100px;
+        }
+    }
+    
+</style>
+<body>
+    <div class="container">
+        <h1>สุ่มตัวเลข</h1>
+        <div id="numContainer">??????</div>
+        <button onclick="randomNumber()">สร้าง</button>
+    </div>
+</body>
+<script>
+    function randomNumber() {
+        let numContainerDom = document.getElementById('numContainer');
+
+        const number = () => {
+            return Math.floor(Math.random() * 10);
+        }
+
+        let allImageNumber = '<div class="allNum">'
+        for (let i = 0; i < 6; i++) {
+            allImageNumber += `<img src='img/${number()}.png'>`
+        }
+        allImageNumber += '</div>'
+        numContainerDom.innerHTML = allImageNumber;
+    }
+</script>
+</html>

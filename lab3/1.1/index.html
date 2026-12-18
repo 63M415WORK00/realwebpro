@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>User Registration</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <h1>User Registration</h1>
+
+      <form id="regForm" novalidate>
+        <div class="field">
+          <label for="username">Username:</label>
+          <input id="username" type="text">
+          <small class="error" id="usernameErr"></small>
+        </div>
+
+        <div class="field">
+          <label for="email">Email:</label>
+          <input id="email" type="email" placeholder="e.g., user@example.com" />
+          <small class="error" id="emailErr"></small>
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone:</label>
+          <input id="phone" type="text" inputmode="numeric" placeholder="e.g., 0812345678" />
+          <small class="error" id="phoneErr"></small>
+        </div>
+
+        <div class="field">
+          <label for="password">Password:</label>
+          <input id="password" type="password">
+          <small class="error" id="passwordErr"></small>
+        </div>
+
+        <div class="field">
+          <label for="confirm">Confirm Password:</label>
+          <input id="confirm" type="password">
+          <small class="error" id="confirmErr"></small>
+        </div>
+
+        <button class="btn" type="submit">Register</button>
+
+        <p class="success" id="successMsg"></p>
+      </form>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
