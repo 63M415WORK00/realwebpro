@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Information</title>
+</head>
+<body>
+
+<h2>Employee Information</h2>
+
+<form method="POST" action="/save">
+
+    <label name="CustomerId">Employee ID:</label>
+
+    Employee ID:
+    <input type="text" name="CustomerId" value="<%= data?.CustomerId || '' %>"><br><br>
+
+    Firstname:
+    <input type="text" name="FirstName" value="<%= data?.FirstName || '' %>"><br><br>
+
+    Lastname:
+    <input type="text" name="LastName" value="<%= data?.LastName || '' %>"><br><br>
+
+    Address:
+    <textarea name="Address"><%= data?.Address || '' %></textarea><br><br>
+
+    Email:
+    <input type="text" name="Email" value="<%= data?.Email || '' %>"><br><br>
+
+    Phone:
+    <input type="text" name="Phone" value="<%= data?.Phone || '' %>"><br><br>
+
+    <button type="submit">Save Data</button>
+    <a href="/show"><button type="button">Show Data</button></a>
+    <a href="/clear"><button type="button">Clear Data</button></a>
+
+</form>
+
+</body>
+</html>
