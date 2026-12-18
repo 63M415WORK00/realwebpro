@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To do list</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 40px;
+            background: #f2f2f2;
+        }
+
+        h1 {
+            display: inline-block;
+            font-size: 40px;
+        }
+
+        .btn {
+            float: right;
+            background: #4CAF50;
+            color: white;
+            padding: 8px 15px;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-top: 45px;
+            margin-right: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            background: white;
+        }
+
+        th,td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background: #eee;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Todos List</h1>
+    <a href="/add" class="btn">Add Todo</a>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Deadline</th>
+            <th>Completed</th>
+        </tr>
+
+        <% data.forEach(todo=> { %>
+            <tr>
+                <td>
+                    <%= todo.ID %>
+                </td>
+                <td>
+                    <%= todo.Title %>
+                </td>
+                <td>
+                    <%= todo.Deadline %>
+                </td>
+                <td>
+                    <input type="checkbox" <%=todo.Status ? "checked" : "" %>
+                </td>
+            </tr>
+            <% }) %>
+
+    </table>
+</body>
+
+</html>

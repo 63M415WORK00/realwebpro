@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            padding: 40px;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 20px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 8px 15px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Create a New Todo</h1>
+    <div>
+        <form action="/api/todolist" method="POST">
+
+            <label>Title:</label>
+            <input type="text" name="Title" placeholder="Enter title" required>
+
+            <label>Description:</label>
+            <textarea name="Description" placeholder="Enter description"></textarea>
+
+            <label>Deadline:</label>
+            <input type="date" name="Deadline" required>
+
+            <button type="submit">Create Todo</button>
+        </form>
+</body>
+
+</html>
