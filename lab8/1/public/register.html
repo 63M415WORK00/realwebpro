@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>registerPage</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    
+</head>
+<body>
+    <div class="container mt-3">
+        <h1>Sign Up Register Form</h1>
+        <!-- Username -->
+        <form action="/process_get_register" method="GET">
+            <div class="my-3">
+                <label class="form-label"> Username</label>
+                <input type="text" class="form-control" placeholder="Enter username" name="username">
+            </div>
+            <!-- Passsword -->
+            <div class="mb-3">
+                <label for="password" class="form-label"> Password </label>
+                <input type="password" class="form-control" placeholder="Enter password" name="password">
+            </div>
+            <!-- Email -->
+            <div class="mb-3">
+                <label for="email" class="form-label"> Email </label>
+                <input type="email" class="form-control" placeholder="Enter email" name="email">
+            </div>
+            <!-- Firstname -->
+            <div class="mb-3">
+                <label for="firstname" class="form-label"> Firstname </label>
+                <input type="text" class="form-control" placeholder="Enter firstname" name="firstname">
+            </div>
+            <!-- Lastname -->
+            <div class="mb-3">
+                <label for="lastname" class="form-label"> Lastname </label>
+                <input type="text" class="form-control" placeholder="Enter lastname" name="lastname">
+            </div>
+            <!-- Age -->
+            <div class="mb-3">
+                <label for="age" class="form-label"> Age </label>
+                <input type="number" class="form-control" placeholder="Enter age" name="age">
+            </div>
+            <!-- Address -->
+            <div class="mb-3">
+                <label for="address" class="form-label"> Address </label>
+                <textarea class="form-control" placeholder="Enter address" name="address"></textarea>
+            </div>
+            <!-- Phone -->
+            <div class="mb-3">
+                <label for="phone" class="form-label"> Phone </label>
+                <input type="text" class="form-control" placeholder="Enter phone" name="phone">
+            </div>
+            <input type="submit" value="submit" class="btn btn-primary mb-5 w-100">
+        </form>
+    </div>
+</body>
+</html>
