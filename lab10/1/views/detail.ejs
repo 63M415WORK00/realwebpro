@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+        h1 {
+            font-size: 42px;
+            font-family: Arial, Helvetica, sans-serif;
+            margin-left: 25px;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            width: 40%;
+            height: 700px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+
+        }
+
+        img {
+            width: 88%;
+            height: 50%;
+            border-radius: 6px;
+            display: block;
+            margin: auto;
+        }
+
+        .btn {
+            display: block;
+            background-color: #1e73e8;
+            color: white;   
+            padding: 8px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-family: Arial, Helvetica, sans-serif;
+            text-align: center;
+            width: 12%;
+            margin-left: 30px;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+        }
+
+        h2 {
+            font-family: Arial, Helvetica, sans-serif;
+            margin-left: 35px;
+        }
+
+        p {
+            font-family: Arial, Helvetica, sans-serif;
+            margin-left: 35px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>Product <%= data.product_id %> Detail</h1>
+
+            <img src="<%= data.image_url %>">
+            <h2><%= data.name %></h2>
+            <p>Description: <%= data.description %></p>
+            <p>Price: <%= data.price %></p>
+            <p>Amount : <%= data.quantity %></p>
+
+            <a class="btn" href="/">Go Back</a>
+        </div>
+    </div>
+
+</body>
+</html> 
