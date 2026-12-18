@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../../css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-5 d-flex justify-content-between">
+        <h1 id="nav-title">Normal Form</h1>
+        <div>
+            <button class="btn btn-success px-4" onclick="changeMode()">Normal Form</button>
+            <button class="btn btn-warning px-4" onclick="changeMode()">Local Storage</button>
+        </div>
+    </div>
+
+    <div id="form-page" class="container my-4">
+        <!-- Ident card -->
+        <div class="my-3">
+            <label for="" class="form-label">Identificationcard</label>
+            <input id="identcard" type="text" class="form-control">
+        </div>
+        <!-- Gender -->
+        <div class="mb-3">
+            <h6>Gender</h6>
+            <select id="gender" class="form-select">
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+            </select>
+        </div>
+        <!-- FirstName -->
+        <div class="mb-3">
+            <label for="" class="form-label">Firstname</label>
+            <input id="firstname" type="text" class="form-control">
+        </div>
+        <!-- Lastname -->
+        <div class="mb-3">
+            <label for="" class="form-label">Lastname</label>
+            <input id="lastname" type="text" class="form-control">
+        </div>
+        <!-- Address -->
+        <div class="mb-3">
+            <label for="" class="form-label">Address</label>
+            <textarea id="textarea" name="" id="" class="form-control"></textarea>
+        </div>
+        <!-- District -->
+        <div class="mb-3">
+            <label for="" class="form-label">District</label>
+            <input id="district" type="text" class="form-control">
+        </div>
+        <!-- SubDistrict -->
+        <div class="mb-3">
+            <label for="" class="form-label">SubDistrict</label>
+            <input id="subdistrict" type="text" class="form-control">
+        </div>
+        <!-- Province -->
+        <div class="mb-3">
+            <h6>Province</h6>
+            <select id="province" class="form-select">
+                <option value="bangkok">Bangkok</option>
+                <option value="loey">Loey</option>
+            </select>
+        </div>
+        <!-- Postcode -->
+        <div class="mb-3">
+            <label for="" class="form-label">Postcode</label>
+            <input id="postcode" type="text" class="form-control">
+        </div>
+        <!-- Submit btn -->
+        <button id="submit-btn" class="btn btn-primary w-100" onclick="submitForm()"> Submit </button>
+    </div>
+
+    <div id="local-page" class="container" style="display: none;">
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th>IdentCard</th>
+                        <th>Gender</th>
+                        <th>Firstname</th>
+                        <th>Lastname</th>
+                        <th>Address</th>
+                        <th>District</th>
+                        <th>SubDistrict</th>
+                        <th>Province</th>
+                        <th>Postcode</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody">
+                </tbody>
+            </table>
+        </div>
+        <button class="btn btn-danger w-100" onclick="clearTable()">Clear storage</button>
+    </div>
+<script>
+    const identcard = document.getElementById('identcard');
+    const gender = document.getElementById('gender');
+    const firstname = document.getElementById('firstname');
+    const lastname = document.getElementById('lastname');
+    const textarea = document.getElementById('textarea');
+    const district = document.getElementById('district');
+    const subdistrict = document.getElementById('subdistrict');
+    const province = document.getElementById('province');
+    const postcode = document.getElementById('postcode');
+
+    function submitForm() {
+        let data = {
+            identcard : identcard.value,
+            gender : gender.value,
+            firstname : firstname.value,
+            lastname : lastname.value,
+            textarea : textarea.value,
+            district : district.value,
+            subdistrict : district.value,
+            province : province.value,
+            postcode : postcode.value
+        }
+
+        const saveData = getLocalStorage('fromData') || []
+        saveData.push(data);
+        setLocalStorage('fromData', saveData);
+    }
+
+    function showDataInTable() {
+        const saveData = getLocalStorage('fromData');
+        const tbody = document.getElementById('tbody');
+        tbody.innerHTML = '';
+        saveData.forEach(data => {
+            let tr = document.createElement('tr')
+            tr.innerHTML = `
+                <td>${data.identcard}</td>
+                <td>${data.gender}</td>
+                <td>${data.firstname}</td>
+                <td>${data.lastname}</td>
+                <td>${data.textarea}</td>
+                <td>${data.district}</td>
+                <td>${data.subdistrict}</td>
+                <td>${data.province}</td>
+                <td>${data.postcode}</td>
+            `
+            tbody.appendChild(tr)
+        })
+    }
+
+    function changeMode(){
+        const formpage = document.getElementById('form-page');
+        const localpage = document.getElementById('local-page');
+        const navtitle = document.getElementById('nav-title');
+        if (formpage.style.display == 'none'){
+            formpage.style.display = 'block';
+            localpage.style.display = 'none';
+            navtitle.innerHTML = 'Normal Form';
+        } else {
+            formpage.style.display = 'none';
+            localpage.style.display = 'block';
+            navtitle.innerHTML = 'Local Storage';
+            showDataInTable()
+        }
+    }
+
+    function clearTable() {
+        clearLocalStorage();
+        const tbody = document.getElementById('tbody')
+        tbody.innerHTML = ''
+    }
+
+    function setLocalStorage(key, data) {
+        localStorage.setItem(key, JSON.stringify(data));
+    }
+
+    function getLocalStorage(key) {
+        const data = localStorage.getItem(key);
+        return data ? JSON.parse(data) : null;
+    }
+
+    function clearLocalStorage() { 
+        localStorage.clear()
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>รายการภาพยนตร์/ซีรีส์โปรด</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background: #f3f4f6;
+        }
+        .box {
+            width: 400px;
+            background: #fff;
+            padding: 20px;
+            margin: 40px auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .input-group {
+            display: flex;
+            gap: 10px;
+        }
+        input {
+            flex: 1;
+            padding: 8px;
+        }
+        button {
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+        .list {
+            margin-top: 20px;
+        }
+        .item {
+            display: flex;
+            justify-content: space-between;
+            background: #f9fafb;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 8px;
+        }
+        .delete {
+            background: red;
+            color: #fff;
+            border: none;
+        }
+        .clear {
+            margin-top: 10px;
+            background: #2563eb;
+            color: #fff;
+            border: none;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h3>🎬 รายการภาพยนตร์/ซีรีส์โปรด</h3>
+
+    <div class="input-group">
+        <input type="text" id="movieInput" placeholder="ชื่อภาพยนตร์หรือซีรีส์...">
+        <button onclick="addMovie()">+ เพิ่ม</button>
+    </div>
+
+    <button class="clear" onclick="clearAll()">ลบทั้งหมด</button>
+
+    <div class="list" id="list"></div>
+</div>
+
+<script>
+const input = document.getElementById('movieInput');
+const list = document.getElementById('list');
+
+// อ่านข้อมูลจาก LocalStorage
+function getMovies() {
+    return JSON.parse(localStorage.getItem('movies')) || [];
+}
+
+// แสดงรายการ
+function render() {
+    const movies = getMovies();
+    list.innerHTML = '';
+
+    if (movies.length === 0) {
+        list.innerHTML = '<p>ยังไม่มีรายการโปรด</p>';
+        return;
+    }
+
+    movies.forEach((movie, index) => {
+        const div = document.createElement('div');
+        div.className = 'item';
+        div.innerHTML = `
+            <span>🎬 ${movie}</span>
+            <button class="delete" onclick="deleteMovie(${index})">ลบ</button>
+        `;
+        list.appendChild(div);
+    });
+}
+
+// เพิ่มรายการ
+function addMovie() {
+    const movie = input.value.trim();
+    if (movie === '') return;
+
+    const movies = getMovies();
+    movies.push(movie);
+    localStorage.setItem('movies', JSON.stringify(movies));
+
+    input.value = '';
+    render();
+}
+
+// ลบรายการเดียว
+function deleteMovie(index) {
+    const movies = getMovies();
+    movies.splice(index, 1);
+    localStorage.setItem('movies', JSON.stringify(movies));
+    render();
+}
+
+// ลบทั้งหมด
+function clearAll() {
+    localStorage.removeItem('movies');
+    render();
+}
+
+// โหลดครั้งแรก
+render();
+</script>
+
+</body>
+</html>

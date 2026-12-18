@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 20px;
+        }
+
+        .card img {
+            width: 100%;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="card" class="container"></div>
+
+    <script>
+        const card = document.getElementById('card');
+        let num = 1;
+
+
+
+        function showData(data) {
+            data.forEach(score => {
+
+                const dataCard = document.createElement('div')
+                dataCard.classList.add('card');
+
+                let imgSrc;
+
+                if (score.gender === "Male") {
+                    imgSrc = "img/img_male.png";
+                } else {
+                    imgSrc = "img/img_female.png";
+                }
+
+                dataCard.innerHTML = `
+                    <img src="${imgSrc}" alt="${score.gender}">
+                    <h2>${num++}. ${score.name}</h2>
+                    <p>Physics : ${score.physics}</p>
+                    <p>Mathmatics : ${score.maths}</p>
+                    <p>English : ${score.english}</p>
+                    `
+                card.appendChild(dataCard)
+            })
+
+        }
+
+        fetch('student-score.json')
+            .then(response => response.json())
+            .then(data => showData(data))
+            .catch(error => console.log('error', error));
+    </script>
+</body>
+
+</html>

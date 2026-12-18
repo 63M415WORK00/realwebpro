@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../css/bootstrap.min.css">
+<style>
+</style>
+</head>
+<body>
+    <div class="container">
+        <label for="" class="form-label">Radio Button</label>
+        <div class="form-check">
+            <label for="" class="form-check-label">Book</label>
+            <input type="radio" class="form-check-input" name="eiei" value="book">
+        </div>
+        <div class="form-check">
+            <label for="" class="form-check-label">Game</label>
+            <input type="radio" class="form-check-input" name="eiei" value="game">
+        </div>
+
+        <div class="mb-3">
+            <div class="form-check">
+                <label for="" class="form-check-label">Banana</label>
+                <input type="checkbox" class="form-check-input" name="food" value="banana">
+            </div>
+            <div class="form-check">
+                <label for="" class="form-check-label">Apple</label>
+                <input type="checkbox" class="form-check-input" name="food" value="apple">
+            </div>
+        </div>
+        <button class="btn btn-primary" onclick="submit()">Submit</button>
+    </div>
+<script>
+    function submit() {
+        // ดึงค่าของ Radio Button ที่ถูกเลือก
+        const selectedInterest = document.querySelector('input[name="eiei"]:checked');
+        if (selectedInterest) {
+            console.log("Selected Radio Button:", selectedInterest.value);
+        } else {
+            console.log("No Radio Button selected");
+        }
+
+        // ดึงค่าของ Checkbox ที่ถูกเลือกทั้งหมด
+        const selectedCheckboxes = document.querySelectorAll('input[name="food"]:checked');
+        const selectedValues = Array.from(selectedCheckboxes).map(checkbox => checkbox.value);
+
+        console.log("Selected Checkboxes:", selectedValues);
+
+        for(let i=0; i < selectedValues.length; i++){
+            console.log(selectedValues[i]);
+        }
+    }
+</script>
+</body>
+</html>

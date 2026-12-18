@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #ffffff;
+            padding: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            box-shadow: 0 0 0 1px #e5e7eb;
+        }
+
+        thead tr {
+            background-color: #ffffff;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        th,
+        td {
+            padding: 12px 16px;
+            text-align: left;
+            font-size: 14px;
+            color: #374151;
+        }
+
+        th {
+            font-weight: 600;
+            color: #111827;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f9fafb;
+        }
+
+        tbody tr:hover {
+            background-color: #f3f4f6;
+        }
+    </style>
+</head>
+
+<body>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Gender</th>
+            <th>Position</th>
+            <th>Address</th>
+        </tr>
+        <tbody id="tablebody">
+
+        </tbody>
+    </table>
+
+    <script>
+        function showData(data) {
+            let table = document.getElementById('tablebody');
+            data.forEach(emp => {
+                let tr = document.createElement('tr');
+
+                tr.innerHTML = `
+                <td>${emp.id}</td>
+                <td>${emp.FirstName} ${emp.LastName}</td>
+                <td>${emp.Gender}</td>
+                <td>${emp.Position}</td>
+                <td>${emp.Address}</td>
+                `
+
+                table.appendChild(tr)
+            })
+        }
+
+        fetch('employees.json')
+            .then(response => response.json())
+            .then(data => showData(data))
+            .catch(error => console.log('error', error));
+    </script>
+</body>
+
+</html>
