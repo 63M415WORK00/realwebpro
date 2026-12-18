@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Showdata</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+</head>
+
+<body>
+    <div class="container mt-4">
+        <h1 class="mb-4">List Of Songs</h1>
+
+        <div class="row">
+            <% data.forEach((item)=>{ %>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <img src="<%= item.album_cover %>" class="card-img-top" style="height:250px; object-fit:cover;">
+
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <%= item.song_name %>
+                            </h5>
+                            <h6 class="card-subtitle mb-2 text-muted">
+                                <%= item.artist_name %>
+                            </h6>
+
+                            <p class="card-text">
+                                <strong>Released:</strong>
+                                <%= item.song_release_date %><br>
+                                    <strong>Type:</strong>
+                                    <%= item.song_type %>
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+                <% }); %>
+        </div>
+    </div>
+</body>
+
+</html>
