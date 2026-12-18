@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #f4f6f9;
+            padding: 40px;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        h2 {
+            margin-top: 50px;
+            margin-bottom: 20px;
+        }
+
+        form {
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            padding: 8px 12px;
+            margin-right: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            width: 180px;
+        }
+
+        button {
+            padding: 8px 14px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        button[type="submit"] {
+            background-color: #28a745;
+            color: white;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #218838;
+        }
+
+        table {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        th {
+            background-color: #343a40;
+            color: white;
+            text-align: center;
+        }
+
+        td {
+            vertical-align: middle !important;
+        }
+
+        select {
+            padding: 6px 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            margin-right: 8px;
+        }
+
+        .table tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        .update-btn {
+            background-color: #6f42c1;
+            color: white;
+        }
+
+        .update-btn:hover {
+            background-color: #5a32a3;
+        }
+
+        .status-cancel {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body>
+    <h1>ระบบติดตามคำสั่งซื้อ</h1>
+    <form action="/add" method="POST">
+        <input type="text" name="customer" placeholder="ชื่อลูกค้า" required>
+        <input type="text" name="product" placeholder="สินค้า" required>
+        <input type="text" name="address" placeholder="ที่อยู่" required>
+        <input type="text" name="phone" placeholder="เบอร์โทร" required>
+        <button type="submit">เพิ่มคำสั่งซื้อ</button>
+    </form>
+
+    <div></div>
+    <h2>รายการคำสั่งซื้อ</h2>
+    <table class="table" id="ordersTable">
+        <tr>
+            <th>ID</th>
+            <th>ลูกค้า</th>
+            <th>สินค้า</th>
+            <th>สถานะ</th>
+            <th>เปลี่ยนสถานะ</th>
+        </tr>
+        <% data.forEach(order=> { %>
+            <tr>
+                <td>
+                    <%= order.ID %>
+                </td>
+                <td>
+                    <%= order.customer %>
+                </td>
+                <td>
+                    <%= order.product %>
+                </td>
+                <td>
+                    <%= order.status %>
+                </td>
+                <td>
+                    <form action="/update" method="POST">
+                        <input type="hidden" name="id" value="<%= order.ID %>">
+                        <select name="status">
+                            <option value="รอดำเนินการ" <%=order.status==='รอดำเนินการ' ? 'selected' : '' %>>
+                                รอดำเนินการ
+                            </option>
+                            <option value="กำลังจัดส่ง" <%=order.status==='กำลังจัดส่ง' ? 'selected' : '' %>>
+                                กำลังจัดส่ง
+                            </option>
+                            <option value="จัดส่งแล้ว" <%=order.status==='จัดส่งแล้ว' ? 'selected' : '' %>>
+                                จัดส่งแล้ว
+                            </option>
+                            <option value="ยกเลิก" <%=order.status==='ยกเลิก' ? 'selected' : '' %>>
+                                ยกเลิก
+                            </option>
+                        </select>
+                        <button type="submit">อัปเดต</button>
+                    </form>
+                </td>
+            </tr>
+            <% }) %>
+    </table>
+
+</body>
+
+</html>
