@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoginPage</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+</head>
+<body> 
+    <div class="container d-flex justify-content-center align-items-center mt-5 h-100">
+        <div class="w-50 shadow-lg rounded-lg p-4 ">
+            <h1>Sign in</h1>
+            <form id="signinForm">
+                <!-- Username or Email -->
+                <div class="my-3">
+                    <label class="form-label"> Username or Email</label>
+                    <input id="identifier" type="text" class="form-control" placeholder="Enter username or email" name="username">
+                </div>
+                <!-- Passsword -->
+                <div class="mb-3">
+                    <label for="password" class="form-label"> Password </label>
+                    <input id="password" type="password" class="form-control" placeholder="Enter password" name="password">
+                </div>
+                <a href="/register"> Sign up </a>
+                <input type="submit" value="Login" class="btn btn-primary mt-3 w-100">
+            </form>
+        </div>
+    </div>
+</body>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+<script>
+    document.getElementById("signinForm").addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const identifier = document.getElementById("identifier").value;
+        const password = document.getElementById("password").value;
+
+        console.log(identifier, password);
+
+        const response = await fetch("/process_get_login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ identifier, password })
+        });
+
+        const message = await response.text();
+        alert(JSON.parse(message).message);
+
+        if (JSON.parse(message).message == "เข้าสู่ระบบสำเร็จ"){
+            window.location.href = "/success";
+        } else {
+            window.location.href = "/login";
+        }
+    });
+</script>
+</html>
